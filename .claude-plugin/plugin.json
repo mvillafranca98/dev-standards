@@ -1,0 +1,8 @@
+{
+  "name": "dev-standards",
+  "version": "0.5.0",
+  "description": "Personal dev standards: a kickoff skill that sets up a project, an audit skill that checks it against pass/fail checklists (security, performance, code quality, legal and privacy, health data, AI, frontend, marketing, launch, mobile), and a screens skill that checks layouts on phones, foldables and tablets. The audit also keeps each project README documented.",
+  "author": {
+    "name": "Armando Villafranca"
+  }
+}

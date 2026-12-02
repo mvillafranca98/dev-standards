@@ -1,0 +1,48 @@
+{
+  "about": "Devices and modes for /screens. 'web' is a Playwright device name (needs Playwright 1.65.1 or later). 'native' says which simulator or emulator to use; null means native runs skip it. Edit freely: project configs refer to the ids.",
+  "defaults": {
+    "set": "default",
+    "variants": ["light", "dark", "large-text"],
+    "locale": "es-HN",
+    "timezone": "America/Tegucigalpa",
+    "maxScreens": 3
+  },
+  "sets": {
+    "quick": ["android-budget", "iphone-small", "fold-open", "tablet-android-landscape"],
+    "default": [
+      "android-budget", "android-mid", "android-compact",
+      "iphone-small", "iphone-large",
+      "fold-cover", "fold-open",
+      "tablet-android", "tablet-android-landscape", "tablet-ipad", "tablet-ipad-landscape"
+    ],
+    "full": [
+      "android-budget", "android-mid", "android-compact", "android-pixel",
+      "iphone-small", "iphone", "iphone-large",
+      "flip", "fold-cover", "fold-open", "fold-open-landscape",
+      "tablet-android", "tablet-android-landscape", "tablet-ipad-mini", "tablet-ipad", "tablet-ipad-landscape"
+    ]
+  },
+  "devices": [
+    { "id": "android-budget", "label": "Budget Android", "web": "Moto G4", "native": "Android: Small Phone" },
+    { "id": "android-mid", "label": "Mid-range Samsung", "web": "Galaxy A55", "native": "Android: Medium Phone" },
+    { "id": "android-compact", "label": "Compact Samsung", "web": "Galaxy S24", "native": null },
+    { "id": "android-pixel", "label": "Google Pixel", "web": "Pixel 9", "native": "Android: Pixel 9" },
+    { "id": "iphone-small", "label": "Small iPhone", "web": "iPhone SE (3rd gen)", "native": "iOS: iPhone SE (3rd generation), or the smallest iPhone listed" },
+    { "id": "iphone", "label": "iPhone", "web": "iPhone 17", "native": "iOS: iPhone 17" },
+    { "id": "iphone-large", "label": "Large iPhone", "web": "iPhone 17 Pro Max", "native": "iOS: the largest iPhone listed (Pro Max)" },
+    { "id": "flip", "label": "Galaxy Z Flip (open)", "web": "Galaxy Z Flip 7", "native": null },
+    { "id": "fold-cover", "label": "Galaxy Z Fold (folded)", "web": "Galaxy Z Fold 7 Cover", "native": "Android: Pixel Fold, folded" },
+    { "id": "fold-open", "label": "Galaxy Z Fold (open)", "web": "Galaxy Z Fold 7", "native": "Android: Pixel Fold, unfolded" },
+    { "id": "fold-open-landscape", "label": "Galaxy Z Fold (open, landscape)", "web": "Galaxy Z Fold 7 landscape", "native": "Android: Pixel Fold, unfolded and rotated" },
+    { "id": "tablet-android", "label": "Galaxy Tab", "web": "Galaxy Tab S9", "native": "Android: Pixel Tablet, portrait" },
+    { "id": "tablet-android-landscape", "label": "Galaxy Tab (landscape)", "web": "Galaxy Tab S9 landscape", "native": "Android: Pixel Tablet, landscape" },
+    { "id": "tablet-ipad-mini", "label": "iPad mini", "web": "iPad Mini", "native": "iOS: iPad mini" },
+    { "id": "tablet-ipad", "label": "iPad Pro 11", "web": "iPad Pro 11", "native": "iOS: an 11-inch iPad, portrait" },
+    { "id": "tablet-ipad-landscape", "label": "iPad Pro 11 (landscape)", "web": "iPad Pro 11 landscape", "native": "iOS: an 11-inch iPad, landscape" }
+  ],
+  "variants": {
+    "light": { "label": "Light", "colorScheme": "light" },
+    "dark": { "label": "Dark", "colorScheme": "dark" },
+    "large-text": { "label": "Largest text", "colorScheme": "light", "textScale": 2 }
+  }
+}

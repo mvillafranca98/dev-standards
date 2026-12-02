@@ -1,0 +1,15 @@
+{
+  "baseUrl": "http://localhost:3000",
+  "allowRemote": false,
+  "set": "default",
+  "variants": ["light", "dark", "large-text"],
+  "locale": "es-HN",
+  "timezone": "America/Tegucigalpa",
+  "maxScreens": 3,
+  "storageState": ".screens/auth.json",
+  "screens": [
+    { "name": "home", "path": "/" },
+    { "name": "sign-in", "path": "/login" },
+    { "name": "dashboard", "path": "/dashboard", "auth": true, "waitFor": "main h1" }
+  ]
+}

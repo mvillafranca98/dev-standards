@@ -1,0 +1,14 @@
+{
+  "name": "dev-standards",
+  "owner": {
+    "name": "Armando Villafranca"
+  },
+  "description": "Personal dev standards for every project.",
+  "plugins": [
+    {
+      "name": "dev-standards",
+      "source": "./",
+      "description": "Kickoff and audit skills that apply a personal pass/fail checklist to any project."
+    }
+  ]
+}
