@@ -48,7 +48,7 @@ Include only the sections that apply. `../templates/README.template.md` has them
 - Never invent a procedure. If the repo has no rollback steps, say so in the README. Suggest the host's standard command in the report, and mark DOC-07 PARTIAL until the owner confirms it.
 
 ## 4. Diagrams
-Use Mermaid: GitHub and GitLab draw it, and it diffs like text. One idea per diagram, about 12 boxes at most, and every box must match the code. Never draw something the code doesn't have.
+Use Mermaid: GitHub and GitLab draw it, and it diffs like text. One idea per diagram, about 12 boxes at most, and every box must match the code. Never draw something the code doesn't have. Keep each diagram within about one screen: short labels, and edge labels rather than decision diamonds, which take a lot of height. The check warns when a diagram is taller.
 
 - **Architecture** (always): `flowchart LR`. Put users or clients on the left, then the app and API, with data stores as cylinders `[("Database")]`. Label edges with what flows. Use a subgraph for third-party services.
   ```mermaid

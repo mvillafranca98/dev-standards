@@ -76,6 +76,6 @@ None. Nothing in this repo sends user data anywhere. /screens setup downloads Pl
 | DOC-03 | medium | The stack is listed with versions. | PASS | "Stack and requirements" table: Node 18+, Playwright 1.65.1, Node 22.12+ for agent-device, PowerShell 5.1+, POSIX shell. | 2026-12-02 |
 | DOC-04 | medium | The project structure is mapped. | PASS | "Repo layout" tree matches `git ls-files`, including the new readme.mjs, showcase.mjs and docs/STANDARDS.md. | 2026-12-02 |
 | DOC-07 | medium | Deployment and operations are documented. | PASS | Not deployed: install, update, undo and move steps for macOS and Windows, and what the installer creates (README.md, Install). | 2026-12-02 |
-| DOC-08 | medium | Docs links work and diagrams render. | PASS | `readme.mjs check --docs --render`: no problems in README.md or docs/; all 6 diagrams render. | 2026-12-02 |
+| DOC-08 | medium | Docs links work and diagrams render. | PASS | `readme.mjs check --docs --render`: no problems or warnings in README.md or docs/; all 6 diagrams render, none taller than a screen. | 2026-12-02 |
 | DOC-09 | critical | Docs leak nothing sensitive. | PASS | `readme.mjs check --docs`: no secrets, personal emails or phone numbers. No private project names in README, ROADMAP or docs. This record lists no open security failures, and the status block is written with `--public` for the public repo. | 2026-12-02 |
 | DOC-10 | low | The docs are indexed and licensed. | PASS | "Docs and license" links ROADMAP, CREDITS and this record, and says no license is chosen yet. | 2026-12-02 |

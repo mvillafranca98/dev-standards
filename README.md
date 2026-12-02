@@ -2,7 +2,7 @@
 
 My standards for every project, applied by Claude Code: rules that load in every session, plus three skills that set up a project, check it against a checklist and keep its README documented, and test its screens on phones, foldables and tablets.
 
-![version](https://img.shields.io/badge/version-0.5.0-2563eb)
+![version](https://img.shields.io/badge/version-0.5.1-2563eb)
 ![checklist items](https://img.shields.io/badge/checklist_items-140-16a34a)
 ![skills](https://img.shields.io/badge/skills-kickoff_%7C_audit_%7C_screens-7c3aed)
 ![runs on](https://img.shields.io/badge/runs_on-macOS_%7C_Windows_%7C_Linux-475569)
@@ -62,18 +62,12 @@ flowchart LR
 
 ```mermaid
 flowchart TD
-  start(["New or existing project"]) --> kick["/kickoff<br>interview, then project files"]
-  kick --> build["Build<br>always-on rules apply"]
-  build --> changed{"UI changed since the<br>last screens run?"}
-  changed -- yes --> scr["/screens<br>phones, foldables, tablets"]
-  changed -- no --> aud["/audit<br>checklists + README"]
-  scr --> aud
-  aud --> bad{"Critical or high<br>failures?"}
-  bad -- yes --> fix["Fix them one at a time"] --> aud
-  bad -- no --> more{"Ready to launch?"}
-  more -- not yet --> build
-  more -- yes --> launch["/audit launch, /screens,<br>built-in /security-review"]
-  launch --> done(["Launch"])
+  kick["/kickoff<br>new or existing project"] --> build["Build<br>always-on rules apply"]
+  build --> aud["/audit<br>checklists + README"]
+  build -- "UI changed" --> scr["/screens<br>phones, foldables, tablets"] --> aud
+  aud -- "critical or high failures" --> fix["Fix them<br>one at a time"] --> aud
+  aud -- "clean, not ready yet" --> build
+  aud -- "ready to launch" --> launch["/audit launch, /screens,<br>built-in /security-review"] --> done(["Launch"])
 ```
 
 You never paste anything at the start of a session: the always-on rules and the project's own `CLAUDE.md` load by themselves.

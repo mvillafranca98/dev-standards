@@ -11,7 +11,8 @@
 // check:  verifies relative links, anchors (also into other Markdown files), images and code
 //         fences, and looks for secrets, personal emails and phone numbers. --docs also checks
 //         every .md file under docs/. --render draws every Mermaid diagram to catch syntax
-//         errors; it loads Mermaid from cdn.jsdelivr.net, so ask before the first run.
+//         errors and diagrams taller than a screen; it loads Mermaid from cdn.jsdelivr.net, so
+//         ask before the first run.
 
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
@@ -35,6 +36,10 @@ const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
 const HARMLESS_EMAIL = /noreply|no-reply|example\.(com|org)|users\.noreply\.github\.com/i;
 // International numbers only (+country code), to keep false alarms low.
 const PHONE = /\+\d{1,3}[\s.-]?\(?\d{1,4}\)?[\s.-]?\d{3,4}[\s.-]?\d{3,4}\b/g;
+// GitHub shows a diagram at its natural size, shrunk to fit a README column about 840px wide.
+// Its fonts draw 15-50% taller than headless Chromium's, so 800px here is about a screen there.
+const GITHUB_WIDTH = 840;
+const SCREEN_HEIGHT = 800;
 
 function fail(message) {
   console.error(message);
@@ -142,6 +147,7 @@ function anchorsOf(headings) {
   });
 }
 
+// Draws each diagram and returns its error, or its natural size in px.
 async function renderMermaid(blocks) {
   const { loadPlaywright } = await import(new URL('../../screens/scripts/playwright.mjs', import.meta.url).href);
   const pw = loadPlaywright();
@@ -155,10 +161,13 @@ async function renderMermaid(blocks) {
       const out = [];
       for (const [i, code] of codes.entries()) {
         try {
-          await window.mermaidReady.render(`d${i}`, code);
-          out.push(null);
+          const { svg } = await window.mermaidReady.render(`d${i}`, code);
+          const holder = document.createElement('div');
+          holder.innerHTML = svg;
+          const box = holder.querySelector('svg').viewBox.baseVal;
+          out.push({ width: box.width, height: box.height });
         } catch (error) {
-          out.push(String(error.message ?? error).split('\n').slice(0, 3).join(' '));
+          out.push({ error: String(error.message ?? error).split('\n').slice(0, 3).join(' ') });
         }
       }
       return out;
@@ -246,8 +255,13 @@ async function check(args) {
   for (const scan of scans) checkLinks(scan, anchorsFor);
   const diagrams = scans.flatMap((scan) => scan.mermaid.map((m) => ({ ...m, scan })));
   if (args.render && diagrams.length) {
-    const errors = await renderMermaid(diagrams);
-    errors.forEach((error, i) => error && diagrams[i].scan.problems.push(`${diagrams[i].at}: Mermaid diagram doesn't render: ${error}`));
+    const results = await renderMermaid(diagrams);
+    results.forEach(({ error, width, height }, i) => {
+      const { at, scan } = diagrams[i];
+      const shown = Math.round(height * Math.min(1, GITHUB_WIDTH / width));
+      if (error) scan.problems.push(`${at}: Mermaid diagram doesn't render: ${error}`);
+      else if (shown > SCREEN_HEIGHT) scan.warnings.push(`${at}: diagram is ${shown}px tall here, more than a screen on GitHub; shorten labels, use edge labels instead of decision diamonds, or split it`);
+    });
   }
   let total = 0;
   for (const scan of scans) {
